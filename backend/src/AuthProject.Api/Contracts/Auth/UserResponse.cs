@@ -1,0 +1,3 @@
+namespace AuthProject.Api.Contracts.Auth;
+
+public sealed record UserResponse(Guid Id, string FirstName, string LastName, string Email);

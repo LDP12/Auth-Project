@@ -1,0 +1,7 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=7744c859_002D8901_002D4ba0_002Db201_002D506c57cc9a1a/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from &amp;lt;AuthProject.Api.Tests&amp;gt;" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;Or&gt;
+    &lt;Project Location="C:\Users\User\Downloads\auth-project\backend\tests\AuthProject.Api.Tests" Presentation="&amp;lt;AuthProject.Api.Tests&amp;gt;" /&gt;
+    &lt;Project Location="C:\Users\User\Downloads\auth-project\backend\tests\AuthProject.IntegrationTests" Presentation="&amp;lt;AuthProject.IntegrationTests&amp;gt;" /&gt;
+  &lt;/Or&gt;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

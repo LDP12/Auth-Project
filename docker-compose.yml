@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: authproject-postgres
+    environment:
+      POSTGRES_DB: authprojectdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d authprojectdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: src/AuthProject.Api/Dockerfile
+    container_name: authproject-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=authprojectdb;Username=postgres;Password=postgres
+      Jwt__Key: super-secret-development-key-with-at-least-32-characters
+      Jwt__Issuer: AuthProject
+      Jwt__Audience: AuthProject.Frontend
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: authproject-frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  postgres_data:
